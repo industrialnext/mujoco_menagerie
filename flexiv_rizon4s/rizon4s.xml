@@ -1,0 +1,147 @@
+<mujoco model="rizon4s">
+  <compiler angle="radian" meshdir="assets"/>
+
+  <option integrator="implicitfast"/>
+
+  <default>
+    <default class="rizon4s">
+      <joint damping="5" armature="0.1"/>
+      <position inheritrange="1"/>
+      <default class="visual">
+        <geom type="mesh" group="2" contype="0" conaffinity="0"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" mass="0" density="0"/>
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="dark" rgba="0.2 0.2 0.22 1" specular="0.4" shininess="0.4"/>
+    <material name="light" rgba="0.85 0.85 0.87 1" specular="0.5" shininess="0.5"/>
+    <material name="ring" rgba="0.35 0.35 0.38 1" specular="0.3"/>
+
+    <!-- Visual meshes (OBJ) -->
+    <mesh file="link0.obj"/>
+    <mesh file="link1.obj"/>
+    <mesh file="link2.obj"/>
+    <mesh file="link3.obj"/>
+    <mesh file="link4.obj"/>
+    <mesh file="link5.obj"/>
+    <mesh file="link6.obj"/>
+    <mesh file="link7.obj"/>
+    <mesh name="ring_shoulder" file="ring.obj" scale="0.062 0.062 0.002"/>
+    <mesh name="ring_elbow" file="ring.obj" scale="0.051 0.051 0.002"/>
+
+    <!-- Collision meshes (STL) -->
+    <mesh name="link0_coll" file="link0.stl"/>
+    <mesh name="link1_coll" file="link1.stl"/>
+    <mesh name="link2_coll" file="link2.stl"/>
+    <mesh name="link3_coll" file="link3.stl"/>
+    <mesh name="link4_coll" file="link4.stl"/>
+    <mesh name="link5_coll" file="link5.stl"/>
+    <mesh name="link6_coll" file="link6.stl"/>
+    <mesh name="link7_coll" file="link7.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base" childclass="rizon4s">
+      <body name="rizon4s_link0">
+        <inertial pos="0 0 0.09" mass="3.8" diaginertia="0.02 0.02 0.01"/>
+        <geom mesh="link0" material="dark" class="visual"/>
+        <geom name="rizon4s_link0_collision" mesh="link0_coll" class="collision"/>
+        <!-- Joint 1: Z-axis, origin (0, 0, 0.155), Rz(pi) from URDF -->
+        <body name="rizon4s_link1" pos="0 0 0.155" quat="0 0 0 -1">
+          <inertial pos="0 0 0.15" mass="3.6" diaginertia="0.03 0.03 0.01"/>
+          <joint name="rizon4s_joint1" axis="0 0 1" range="-2.8798 2.8798" actuatorfrcrange="-123 123"/>
+          <geom mesh="link1" material="dark" class="visual"/>
+          <geom mesh="ring_shoulder" material="ring" class="visual" pos="0 0 -0.0025"/>
+          <geom name="rizon4s_link1_collision" mesh="link1_coll" class="collision"/>
+          <!-- Joint 2: Y-axis, origin (0, 0.03, 0.21) -->
+          <body name="rizon4s_link2" pos="0 0.03 0.21">
+            <inertial pos="0 0.04 0.1" quat="0.707076 -0.00662592 0.00662592 0.707076" mass="2.7"
+              diaginertia="0.0200056 0.02 0.00399438"/>
+            <joint name="rizon4s_joint2" axis="0 1 0" range="-2.3562 2.3562" actuatorfrcrange="-123 123"/>
+            <geom mesh="link2" material="dark" class="visual"/>
+            <geom mesh="ring_shoulder" material="ring" class="visual" pos="0 -0.0025 0"
+              quat="0.707107 0.707107 0 0"/>
+            <geom name="rizon4s_link2_collision" mesh="link2_coll" class="collision"/>
+            <!-- Joint 3: Z-axis, origin (0, 0.035, 0.205) -->
+            <body name="rizon4s_link3" pos="0 0.035 0.205">
+              <inertial pos="-0.01 0 0.14" quat="0.949291 -0.0289987 0.0919944 0.299238" mass="2.4"
+                diaginertia="0.0102388 0.01 0.00376117"/>
+              <joint name="rizon4s_joint3" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-64 64"/>
+              <geom mesh="link3" material="dark" class="visual"/>
+              <geom mesh="ring_elbow" material="ring" class="visual" pos="0 0 -0.0025"/>
+              <geom name="rizon4s_link3_collision" mesh="link3_coll" class="collision"/>
+              <!-- Joint 4: Y-axis, origin (-0.02, -0.03, 0.19), Rz(pi) from URDF -->
+              <body name="rizon4s_link4" pos="-0.02 -0.03 0.19" quat="0 0 0 -1">
+                <inertial pos="-0.01 0.03 0.1" quat="0.971237 -0.0147651 0.0625462 0.229278" mass="2.4"
+                  diaginertia="0.0202892 0.02 0.0027108"/>
+                <joint name="rizon4s_joint4" axis="0 1 0" range="-1.9548 2.7751" actuatorfrcrange="-64 64"/>
+                <geom mesh="link4" material="dark" class="visual"/>
+                <geom mesh="ring_elbow" material="ring" class="visual" pos="0 -0.0025 0"
+                  quat="0.707107 0.707107 0 0"/>
+                <geom name="rizon4s_link4_collision" mesh="link4_coll" class="collision"/>
+                <!-- Joint 5: Z-axis, origin (-0.02, 0.025, 0.195), Rz(pi) from URDF -->
+                <body name="rizon4s_link5" pos="-0.02 0.025 0.195" quat="0 0 0 -1">
+                  <inertial pos="0 0 0.14" quat="0.70482 0.0568167 -0.0568167 0.70482" mass="2.3"
+                    diaginertia="0.0101623 0.01 0.00383772"/>
+                  <joint name="rizon4s_joint5" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-39 39"/>
+                  <geom mesh="link5" material="dark" class="visual"/>
+                  <geom mesh="ring_elbow" material="ring" class="visual" pos="0 0 -0.0025"/>
+                  <geom name="rizon4s_link5_collision" mesh="link5_coll" class="collision"/>
+                  <!-- Joint 6: Y-axis, origin (0, 0.03, 0.19) -->
+                  <body name="rizon4s_link6" pos="0 0.03 0.19">
+                    <inertial pos="0.02 0.06 0.07" quat="0.519005 0.135634 -0.0838263 0.839768" mass="2.2"
+                      diaginertia="0.0107417 0.01 0.00325834"/>
+                    <joint name="rizon4s_joint6" axis="0 1 0" range="-1.4835 4.6251" actuatorfrcrange="-39 39"/>
+                    <geom mesh="link6" material="light" class="visual"/>
+                    <geom mesh="ring_elbow" material="ring" class="visual" pos="0 -0.0025 0"
+                      quat="0.707107 0.707107 0 0"/>
+                    <geom name="rizon4s_link6_collision" mesh="link6_coll" class="collision"/>
+                    <!-- Joint 7: Z-axis, origin (-0.015, 0.073, 0.11), Ry(-pi/2) from URDF -->
+                    <body name="rizon4s_link7" pos="-0.015 0.073 0.11" quat="0.707107 0 -0.707107 0">
+                      <inertial pos="0 0 0.05" mass="1.4" diaginertia="0.001 0.001 0.001"/>
+                      <joint name="rizon4s_joint7" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-39 39"/>
+                      <geom mesh="link7" material="light" class="visual"/>
+                      <geom mesh="ring_elbow" material="ring" class="visual" pos="0 0 -0.0025"/>
+                      <geom name="rizon4s_link7_collision" mesh="link7_coll" class="collision"/>
+                      <!-- Flange: fixed, origin (0, 0, 0.124), Rz(pi) from URDF -->
+                      <site name="attachment_site" pos="0 0 0.124" quat="0 0 0 -1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position class="rizon4s" name="rizon4s_joint1" joint="rizon4s_joint1" kp="3000" kv="300"/>
+    <position class="rizon4s" name="rizon4s_joint2" joint="rizon4s_joint2" kp="3000" kv="300"/>
+    <position class="rizon4s" name="rizon4s_joint3" joint="rizon4s_joint3" kp="1500" kv="150"/>
+    <position class="rizon4s" name="rizon4s_joint4" joint="rizon4s_joint4" kp="1500" kv="150"/>
+    <position class="rizon4s" name="rizon4s_joint5" joint="rizon4s_joint5" kp="800" kv="80"/>
+    <position class="rizon4s" name="rizon4s_joint6" joint="rizon4s_joint6" kp="800" kv="80"/>
+    <position class="rizon4s" name="rizon4s_joint7" joint="rizon4s_joint7" kp="800" kv="80"/>
+  </actuator>
+
+  <contact>
+    <exclude body1="rizon4s_link0" body2="rizon4s_link1"/>
+    <exclude body1="rizon4s_link1" body2="rizon4s_link2"/>
+    <exclude body1="rizon4s_link2" body2="rizon4s_link3"/>
+    <exclude body1="rizon4s_link3" body2="rizon4s_link4"/>
+    <exclude body1="rizon4s_link4" body2="rizon4s_link5"/>
+    <exclude body1="rizon4s_link5" body2="rizon4s_link6"/>
+    <exclude body1="rizon4s_link6" body2="rizon4s_link7"/>
+  </contact>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>
